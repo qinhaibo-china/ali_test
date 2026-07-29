@@ -1,0 +1,20 @@
+services:
+  mysql-ai-ops-mcp:
+    image: mysql-ai-ops-mcp:latest
+    container_name: mysql-ai-ops-mcp
+    network_mode: host
+    env_file:
+      - .env
+    environment:
+      MCP_ROOT: /app
+      MCP_HTTP_HOST: 0.0.0.0
+      MCP_HTTP_PORT: 8787
+      KNOWLEDGE_DB_PATH: /app/data/knowledge.sqlite
+      KNOWLEDGE_EMBEDDING_PROVIDER: ${KNOWLEDGE_EMBEDDING_PROVIDER:-local}
+      MYSQL_HOST: ${MYSQL_HOST:-127.0.0.1}
+      MYSQL_PORT: ${MYSQL_PORT:-3306}
+      MYSQL_USER: ${MYSQL_USER:-ass}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
